@@ -1,0 +1,1385 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Piyava Technologies | Transform Your Business with Data & AI</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', 'Segoe UI', sans-serif;
+      overflow-x: hidden;
+      color: #fff;
+      background: #0a0a0a;
+    }
+
+    /* Animated Background */
+    .animated-bg {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      background: linear-gradient(125deg, #0a0a0a 0%, #1a1a2e 50%, #16213e 100%);
+    }
+
+    .animated-bg::before,
+    .animated-bg::after {
+      content: '';
+      position: absolute;
+      width: 600px;
+      height: 600px;
+      border-radius: 50%;
+      filter: blur(100px);
+      opacity: 0.3;
+      animation: float 8s ease-in-out infinite;
+    }
+
+    .animated-bg::before {
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      top: -200px;
+      left: -200px;
+      animation-delay: 0s;
+    }
+
+    .animated-bg::after {
+      background: linear-gradient(135deg, #f093fb, #f5576c);
+      bottom: -200px;
+      right: -200px;
+      animation-delay: 4s;
+    }
+
+    @keyframes float {
+
+      0%,
+      100% {
+        transform: translate(0, 0) scale(1);
+      }
+
+      33% {
+        transform: translate(50px, -50px) scale(1.1);
+      }
+
+      66% {
+        transform: translate(-50px, 50px) scale(0.9);
+      }
+    }
+
+    /* Particle Effect */
+    .particles {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    .particle {
+      position: absolute;
+      background: rgba(102, 126, 234, 0.5);
+      border-radius: 50%;
+      animation: rise 15s infinite ease-in;
+    }
+
+    @keyframes rise {
+      0% {
+        bottom: -100px;
+        opacity: 0;
+      }
+
+      10% {
+        opacity: 1;
+      }
+
+      90% {
+        opacity: 1;
+      }
+
+      100% {
+        bottom: 110%;
+        opacity: 0;
+      }
+    }
+
+    /* Navigation */
+    nav {
+      position: fixed;
+      width: 100%;
+      background: rgba(10, 10, 10, 0.8);
+      backdrop-filter: blur(20px);
+      padding: 1.5rem 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 1000;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      transition: all 0.3s;
+    }
+
+    nav.scrolled {
+      padding: 1rem 5%;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+    }
+
+    .logo {
+      font-size: 2rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      position: relative;
+      animation: glow 3s ease-in-out infinite;
+    }
+
+    @keyframes glow {
+
+      0%,
+      100% {
+        filter: drop-shadow(0 0 10px rgba(102, 126, 234, 0.5));
+      }
+
+      50% {
+        filter: drop-shadow(0 0 20px rgba(102, 126, 234, 0.8));
+      }
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 3rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: rgba(255, 255, 255, 0.8);
+      font-weight: 600;
+      transition: all 0.3s;
+      position: relative;
+      font-size: 1rem;
+    }
+
+    .nav-links a:hover {
+      color: #fff;
+      text-shadow: 0 0 20px rgba(102, 126, 234, 0.8);
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      width: 0;
+      height: 2px;
+      bottom: -5px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: linear-gradient(90deg, #667eea, #764ba2);
+      transition: width 0.3s;
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .cta-btn {
+      padding: 1rem 2.5rem;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 1rem;
+      position: relative;
+      overflow: hidden;
+      transition: all 0.3s;
+    }
+
+    .cta-btn::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 0;
+      height: 0;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.3);
+      transform: translate(-50%, -50%);
+      transition: width 0.6s, height 0.6s;
+    }
+
+    .cta-btn:hover::before {
+      width: 300px;
+      height: 300px;
+    }
+
+    .cta-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 15px 40px rgba(102, 126, 234, 0.6);
+    }
+
+    /* Hero Section */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 5%;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-content {
+      flex: 1;
+      max-width: 650px;
+      z-index: 10;
+      padding-top: 100px;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      padding: 0.5rem 1.5rem;
+      background: rgba(102, 126, 234, 0.2);
+      border: 1px solid rgba(102, 126, 234, 0.5);
+      border-radius: 50px;
+      color: #667eea;
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 2rem;
+      animation: slideInLeft 0.8s ease-out;
+    }
+
+    .hero h1 {
+      font-size: 4.5rem;
+      line-height: 1.1;
+      margin-bottom: 1.5rem;
+      background: linear-gradient(135deg, #fff 0%, #667eea 50%, #f093fb 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: slideInLeft 0.8s ease-out 0.2s backwards;
+      font-weight: 900;
+      letter-spacing: -2px;
+    }
+
+    @keyframes slideInLeft {
+      from {
+        opacity: 0;
+        transform: translateX(-80px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    .hero p {
+      font-size: 1.4rem;
+      color: rgba(255, 255, 255, 0.7);
+      margin-bottom: 3rem;
+      line-height: 1.8;
+      animation: slideInLeft 0.8s ease-out 0.4s backwards;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 2rem;
+      animation: slideInLeft 0.8s ease-out 0.6s backwards;
+    }
+
+    .btn-primary,
+    .btn-secondary {
+      padding: 1.2rem 3rem;
+      font-size: 1.1rem;
+      border-radius: 50px;
+      cursor: pointer;
+      font-weight: 700;
+      transition: all 0.4s;
+      text-decoration: none;
+      display: inline-block;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      border: none;
+      box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-5px) scale(1.05);
+      box-shadow: 0 20px 50px rgba(102, 126, 234, 0.6);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: #fff;
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      backdrop-filter: blur(10px);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: #667eea;
+      transform: translateY(-5px) scale(1.05);
+      box-shadow: 0 20px 50px rgba(102, 126, 234, 0.3);
+    }
+
+    /* 3D Cards Visual */
+    .hero-visual {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+      animation: slideInRight 0.8s ease-out;
+      perspective: 1000px;
+    }
+
+    @keyframes slideInRight {
+      from {
+        opacity: 0;
+        transform: translateX(80px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    .visual-3d {
+      position: relative;
+      width: 500px;
+      height: 500px;
+      animation: rotate3d 20s linear infinite;
+    }
+
+    @keyframes rotate3d {
+      0% {
+        transform: rotateY(0deg) rotateX(10deg);
+      }
+
+      100% {
+        transform: rotateY(360deg) rotateX(10deg);
+      }
+    }
+
+    .card-3d {
+      position: absolute;
+      width: 200px;
+      height: 200px;
+      background: linear-gradient(135deg, rgba(102, 126, 234, 0.2), rgba(118, 75, 162, 0.2));
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+      transition: all 0.3s;
+    }
+
+    .card-3d:hover {
+      transform: translateZ(50px) scale(1.1);
+      box-shadow: 0 30px 80px rgba(102, 126, 234, 0.5);
+    }
+
+    .card-3d:nth-child(1) {
+      top: 0;
+      left: 0;
+      animation: float 3s ease-in-out infinite;
+    }
+
+    .card-3d:nth-child(2) {
+      top: 0;
+      right: 0;
+      animation: float 3s ease-in-out infinite 0.5s;
+    }
+
+    .card-3d:nth-child(3) {
+      bottom: 0;
+      left: 0;
+      animation: float 3s ease-in-out infinite 1s;
+    }
+
+    .card-3d:nth-child(4) {
+      bottom: 0;
+      right: 0;
+      animation: float 3s ease-in-out infinite 1.5s;
+    }
+
+    .card-3d span {
+      font-size: 4rem;
+      margin-bottom: 1rem;
+      filter: drop-shadow(0 0 20px rgba(102, 126, 234, 0.8));
+    }
+
+    .card-3d p {
+      font-size: 1rem;
+      font-weight: 700;
+      color: #fff;
+      text-shadow: 0 0 10px rgba(102, 126, 234, 0.8);
+    }
+
+    /* Services Section */
+    .services {
+      padding: 8rem 5%;
+      position: relative;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 5rem;
+    }
+
+    .section-badge {
+      display: inline-block;
+      padding: 0.5rem 1.5rem;
+      background: rgba(102, 126, 234, 0.2);
+      border: 1px solid rgba(102, 126, 234, 0.5);
+      border-radius: 50px;
+      color: #667eea;
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 1.5rem;
+    }
+
+    .section-title h2 {
+      font-size: 3.5rem;
+      color: #fff;
+      margin-bottom: 1.5rem;
+      font-weight: 900;
+      background: linear-gradient(135deg, #fff 0%, #667eea 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .section-title p {
+      font-size: 1.3rem;
+      color: rgba(255, 255, 255, 0.6);
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+      gap: 3rem;
+      margin-top: 4rem;
+    }
+
+    .service-card {
+      background: linear-gradient(135deg, rgba(102, 126, 234, 0.1), rgba(118, 75, 162, 0.1));
+      backdrop-filter: blur(20px);
+      padding: 3rem;
+      border-radius: 25px;
+      transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .service-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+      transition: left 0.5s;
+    }
+
+    .service-card:hover::before {
+      left: 100%;
+    }
+
+    .service-card::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 5px;
+      background: linear-gradient(90deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+      transform: scaleX(0);
+      transition: transform 0.5s;
+    }
+
+    .service-card:hover::after {
+      transform: scaleX(1);
+    }
+
+    .service-card:hover {
+      transform: translateY(-15px) scale(1.02);
+      box-shadow: 0 30px 70px rgba(102, 126, 234, 0.4);
+      border-color: rgba(102, 126, 234, 0.5);
+    }
+
+    .service-icon {
+      font-size: 4rem;
+      margin-bottom: 2rem;
+      display: block;
+      filter: drop-shadow(0 0 20px rgba(102, 126, 234, 0.8));
+      animation: bounce 2s ease-in-out infinite;
+    }
+
+    @keyframes bounce {
+
+      0%,
+      100% {
+        transform: translateY(0);
+      }
+
+      50% {
+        transform: translateY(-10px);
+      }
+    }
+
+    .service-card h3 {
+      font-size: 1.8rem;
+      margin-bottom: 1.5rem;
+      color: #fff;
+      font-weight: 700;
+    }
+
+    .service-card p {
+      color: rgba(255, 255, 255, 0.7);
+      line-height: 1.9;
+      font-size: 1.05rem;
+    }
+
+    /* Industries Section */
+    .industries {
+      padding: 8rem 5%;
+      background: rgba(102, 126, 234, 0.05);
+      position: relative;
+    }
+
+    .industries-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2.5rem;
+      margin-top: 4rem;
+    }
+
+    .industry-card {
+      background: linear-gradient(135deg, rgba(102, 126, 234, 0.15), rgba(118, 75, 162, 0.15));
+      backdrop-filter: blur(20px);
+      padding: 3rem 2rem;
+      border-radius: 25px;
+      text-align: center;
+      transition: all 0.5s;
+      cursor: pointer;
+      border: 2px solid transparent;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .industry-card::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 0;
+      height: 0;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(102, 126, 234, 0.3), transparent);
+      transform: translate(-50%, -50%);
+      transition: width 0.6s, height 0.6s;
+    }
+
+    .industry-card:hover::before {
+      width: 400px;
+      height: 400px;
+    }
+
+    .industry-card:hover {
+      border-color: #667eea;
+      transform: translateY(-15px) scale(1.05);
+      box-shadow: 0 25px 60px rgba(102, 126, 234, 0.5);
+    }
+
+    .industry-icon {
+      font-size: 5rem;
+      margin-bottom: 1.5rem;
+      filter: drop-shadow(0 0 30px rgba(102, 126, 234, 0.8));
+      transition: all 0.5s;
+    }
+
+    .industry-card:hover .industry-icon {
+      transform: scale(1.2) rotateY(360deg);
+    }
+
+    .industry-card h3 {
+      font-size: 1.5rem;
+      margin-bottom: 1rem;
+      color: #fff;
+      font-weight: 700;
+      position: relative;
+      z-index: 1;
+    }
+
+    .industry-card p {
+      color: rgba(255, 255, 255, 0.7);
+      font-size: 1rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Stats Section */
+    .stats {
+      padding: 6rem 5%;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .stats::before {
+      content: '';
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      background: url('data:image/svg+xml,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><circle cx="50" cy="50" r="2" fill="white" opacity="0.1"/></svg>');
+      animation: moveStars 20s linear infinite;
+    }
+
+    @keyframes moveStars {
+      from {
+        transform: translateY(0);
+      }
+
+      to {
+        transform: translateY(-100px);
+      }
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 4rem;
+      text-align: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .stat-item {
+      transition: transform 0.3s;
+    }
+
+    .stat-item:hover {
+      transform: scale(1.1);
+    }
+
+    .stat-item h3 {
+      font-size: 5rem;
+      margin-bottom: 1rem;
+      font-weight: 900;
+      text-shadow: 0 0 30px rgba(255, 255, 255, 0.5);
+      animation: countUp 2s ease-out;
+    }
+
+    @keyframes countUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .stat-item p {
+      font-size: 1.3rem;
+      opacity: 0.95;
+      font-weight: 600;
+    }
+
+    /* Features Showcase */
+    .features {
+      padding: 8rem 5%;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 4rem;
+      margin-top: 4rem;
+    }
+
+    .feature-item {
+      display: flex;
+      gap: 2rem;
+      padding: 3rem;
+      background: linear-gradient(135deg, rgba(102, 126, 234, 0.1), rgba(118, 75, 162, 0.1));
+      backdrop-filter: blur(20px);
+      border-radius: 20px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      transition: all 0.4s;
+    }
+
+    .feature-item:hover {
+      transform: translateX(10px);
+      box-shadow: 0 20px 50px rgba(102, 126, 234, 0.3);
+    }
+
+    .feature-icon {
+      font-size: 3rem;
+      min-width: 80px;
+      height: 80px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      border-radius: 15px;
+      box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+    }
+
+    .feature-content h3 {
+      font-size: 1.5rem;
+      margin-bottom: 1rem;
+      color: #fff;
+    }
+
+    .feature-content p {
+      color: rgba(255, 255, 255, 0.7);
+      line-height: 1.8;
+    }
+
+    /* Testimonials */
+    .testimonials {
+      padding: 8rem 5%;
+      background: rgba(102, 126, 234, 0.05);
+    }
+
+    .testimonial-slider {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+      gap: 3rem;
+      margin-top: 4rem;
+    }
+
+    .testimonial-card {
+      background: linear-gradient(135deg, rgba(102, 126, 234, 0.1), rgba(118, 75, 162, 0.1));
+      backdrop-filter: blur(20px);
+      padding: 3rem;
+      border-radius: 25px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      transition: all 0.4s;
+      position: relative;
+    }
+
+    .testimonial-card::before {
+      content: '"';
+      position: absolute;
+      top: 20px;
+      left: 30px;
+      font-size: 8rem;
+      color: rgba(102, 126, 234, 0.2);
+      font-family: Georgia, serif;
+      line-height: 1;
+    }
+
+    .testimonial-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 25px 60px rgba(102, 126, 234, 0.4);
+    }
+
+    .testimonial-text {
+      font-size: 1.1rem;
+      color: rgba(255, 255, 255, 0.8);
+      line-height: 1.8;
+      margin-bottom: 2rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .testimonial-author {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .author-avatar {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      font-weight: 700;
+    }
+
+    .author-info h4 {
+      color: #fff;
+      font-size: 1.1rem;
+      margin-bottom: 0.3rem;
+    }
+
+    .author-info p {
+      color: rgba(255, 255, 255, 0.6);
+      font-size: 0.9rem;
+    }
+
+    /* Contact Section */
+    .contact {
+      padding: 8rem 5%;
+      position: relative;
+    }
+
+    .contact-content {
+      max-width: 900px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .contact-content h2 {
+      font-size: 3.5rem;
+      margin-bottom: 2rem;
+      background: linear-gradient(135deg, #fff 0%, #667eea 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      font-weight: 900;
+    }
+
+    .contact-content p {
+      font-size: 1.3rem;
+      color: rgba(255, 255, 255, 0.7);
+      margin-bottom: 3rem;
+    }
+
+    .contact-buttons {
+      display: flex;
+      gap: 2rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    /* Footer */
+    footer {
+      background: rgba(10, 10, 10, 0.95);
+      backdrop-filter: blur(20px);
+      color: white;
+      padding: 4rem 5%;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .footer-content {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 3rem;
+      margin-bottom: 3rem;
+    }
+
+    .footer-section h3 {
+      margin-bottom: 1.5rem;
+      color: #667eea;
+      font-size: 1.3rem;
+      font-weight: 700;
+    }
+
+    .footer-section ul {
+      list-style: none;
+    }
+
+    .footer-section ul li {
+      margin-bottom: 0.8rem;
+    }
+
+    .footer-section a {
+      color: rgba(255, 255, 255, 0.6);
+      text-decoration: none;
+      transition: all 0.3s;
+    }
+
+    .footer-section a:hover {
+      color: #667eea;
+      padding-left: 5px;
+    }
+
+    .copyright {
+      margin-top: 3rem;
+      padding-top: 2rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      color: rgba(255, 255, 255, 0.5);
+      text-align: center;
+    }
+
+    /* Scroll Indicator */
+    .scroll-indicator {
+      position: absolute;
+      bottom: 30px;
+      left: 50%;
+      transform: translateX(-50%);
+      animation: bounce-scroll 2s infinite;
+    }
+
+    @keyframes bounce-scroll {
+
+      0%,
+      100% {
+        transform: translate(-50%, 0);
+      }
+
+      50% {
+        transform: translate(-50%, 15px);
+      }
+    }
+
+    .scroll-indicator span {
+      display: block;
+      width: 30px;
+      height: 50px;
+      border: 2px solid rgba(255, 255, 255, 0.5);
+      border-radius: 25px;
+      position: relative;
+    }
+
+    .scroll-indicator span::before {
+      content: '';
+      position: absolute;
+      top: 10px;
+      left: 50%;
+      width: 6px;
+      height: 6px;
+      background: #667eea;
+      border-radius: 50%;
+      transform: translateX(-50%);
+      animation: scroll-down 2s infinite;
+    }
+
+    @keyframes scroll-down {
+      0% {
+        top: 10px;
+        opacity: 1;
+      }
+
+      100% {
+        top: 30px;
+        opacity: 0;
+      }
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .hero {
+        flex-direction: column;
+        text-align: center;
+        padding-top: 120px;
+      }
+
+      .hero h1 {
+        font-size: 2.8rem;
+      }
+
+      .hero-visual {
+        margin-top: 3rem;
+        display: none;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .services-grid,
+      .industries-grid,
+      .features-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .section-title h2 {
+        font-size: 2.5rem;
+      }
+
+      .features-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .feature-item {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Animated Background -->
+  <div class="animated-bg"></div>
+
+  <!-- Particles -->
+  <div class="particles" id="particles"></div>
+
+  <!-- Navigation -->
+  <nav id="navbar">
+    <div class="logo">Piyava Technologies</div>
+    <ul class="nav-links">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#industries">Industries</a></li>
+      <li><a href="#features">Features</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <button class="cta-btn" onclick="document.getElementById('contact').scrollIntoView({behavior: 'smooth'})">Get
+      Started</button>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero" id="home">
+    <div class="hero-content">
+      <div class="hero-badge">🚀 Next-Gen Data & AI Solutions</div>
+      <h1>Transform Your Business with Intelligence</h1>
+      <p>Empowering organizations with cutting-edge data migration, engineering, and AI solutions. Experience innovation
+        that drives real results.</p>
+      <div class="hero-buttons">
+        <a href="#services" class="btn-primary">Explore Services</a>
+        <a href="#contact" class="btn-secondary">Schedule Demo</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="visual-3d">
+        <div class="card-3d">
+          <span>🚀</span>
+          <p>Fast Deploy</p>
+        </div>
+        <div class="card-3d">
+          <span>🤖</span>
+          <p>AI Powered</p>
+        </div>
+        <div class="card-3d">
+          <span>📊</span>
+          <p>Analytics</p>
+        </div>
+        <div class="card-3d">
+          <span>☁️</span>
+          <p>Cloud Native</p>
+        </div>
+      </div>
+    </div>
+    <div class="scroll-indicator">
+      <span></span>
+    </div>
+  </section>
+
+  <!-- Services Section -->
+  <section class="services" id="services">
+    <div class="section-title">
+      <div class="section-badge">💎 Our Services</div>
+      <h2>Comprehensive Solutions</h2>
+      <p>End-to-end services that ensure your business maximizes the power of cloud, data, and AI with cutting-edge
+        technology</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card">
+        <span class="service-icon">🔄</span>
+        <h3>Data Migrations</h3>
+        <p>Seamless migration to modern cloud platforms with zero disruption. Our proven methodologies ensure your data
+          transitions smoothly while maintaining integrity and security.</p>
+      </div>
+      <div class="service-card">
+        <span class="service-icon">⚙️</span>
+        <h3>Data Engineering</h3>
+        <p>Build scalable, high-performance data pipelines that drive efficiency. We design architectures that grow with
+          your business and handle massive data volumes effortlessly.</p>
+      </div>
+      <div class="service-card">
+        <span class="service-icon">🧠</span>
+        <h3>AI & Machine Learning</h3>
+        <p>Harness advanced AI and ML models to extract deeper insights and automate decision-making. Turn your data
+          into a competitive advantage with intelligent solutions.</p>
+      </div>
+      <div class="service-card">
+        <span class="service-icon">📈</span>
+        <h3>Analytics & Visualization</h3>
+        <p>Real-time dashboards and interactive visualizations that bring your data to life. Make informed decisions
+          with actionable insights at your fingertips.</p>
+      </div>
+      <div class="service-card">
+        <span class="service-icon">💡</span>
+        <h3>Data Strategy & Consulting</h3>
+        <p>Expert guidance to develop custom data strategies aligned with your business goals. We help you navigate the
+          complex data landscape with confidence.</p>
+      </div>
+      <div class="service-card">
+        <span class="service-icon">🎓</span>
+        <h3>Training & Enablement</h3>
+        <p>Comprehensive training programs that empower your team with cutting-edge skills. Build internal capabilities
+          for long-term success and independence.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Industries Section -->
+  <section class="industries" id="industries">
+    <div class="section-title">
+      <div class="section-badge">🌐 Industries</div>
+      <h2>Tailored Industry Solutions</h2>
+      <p>Deep expertise across diverse sectors with solutions designed for your unique challenges</p>
+    </div>
+    <div class="industries-grid">
+      <div class="industry-card">
+        <div class="industry-icon">💊</div>
+        <h3>Pharma & Healthcare</h3>
+        <p>Streamline research, optimize clinical data, and accelerate drug development with advanced analytics</p>
+      </div>
+      <div class="industry-card">
+        <div class="industry-icon">🏭</div>
+        <h3>Manufacturing</h3>
+        <p>Leverage IoT data analytics for predictive maintenance, quality control, and operational excellence</p>
+      </div>
+      <div class="industry-card">
+        <div class="industry-icon">💰</div>
+        <h3>Financial Services</h3>
+        <p>Navigate complex regulations while unlocking the full potential of your financial data</p>
+      </div>
+      <div class="industry-card">
+        <div class="industry-icon">🛒</div>
+        <h3>Retail & FMCG</h3>
+        <p>Optimize inventory, enhance customer experiences, and drive sales with data-driven insights</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats Section -->
+  <section class="stats">
+    <div class="stats-grid">
+      <div class="stat-item">
+        <h3>50+</h3>
+        <p>Successful Projects Delivered</p>
+      </div>
+      <div class="stat-item">
+        <h3>25%</h3>
+        <p>Average Efficiency Increase</p>
+      </div>
+      <div class="stat-item">
+        <h3>30%</h3>
+        <p>Downtime Reduction</p>
+      </div>
+      <div class="stat-item">
+        <h3>100%</h3>
+        <p>Client Satisfaction Rate</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section class="features" id="features">
+    <div class="section-title">
+      <div class="section-badge">⚡ Capabilities</div>
+      <h2>Why Choose Piyava</h2>
+      <p>Cutting-edge tools and expertise that set us apart</p>
+    </div>
+    <div class="features-grid">
+      <div class="feature-item">
+        <div class="feature-icon">🚄</div>
+        <div class="feature-content">
+          <h3>Accelerate Migrations</h3>
+          <p>Speed up cloud and data platform migrations with our optimized frameworks. Reduce migration time by 50%
+            with minimal risk.</p>
+        </div>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon">🛡️</div>
+        <div class="feature-content">
+          <h3>Security Audits</h3>
+          <p>Comprehensive security assessments ensuring your systems meet the latest compliance standards and protect
+            against threats.</p>
+        </div>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon">🔧</div>
+        <div class="feature-content">
+          <h3>Simplify Operations</h3>
+          <p>Automate and streamline operations with intelligent platform management tools that reduce manual
+            intervention.</p>
+        </div>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon">📉</div>
+        <div class="feature-content">
+          <h3>Analyze Efficiency</h3>
+          <p>Identify bottlenecks and inefficiencies in your data architecture to maximize performance and ROI.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials Section -->
+  <section class="testimonials">
+    <div class="section-title">
+      <div class="section-badge">💬 Testimonials</div>
+      <h2>What Our Clients Say</h2>
+      <p>Real results from real partnerships</p>
+    </div>
+    <div class="testimonial-slider">
+      <div class="testimonial-card">
+        <p class="testimonial-text">Piyava Technologies helped us centralize our clinical trial data on a secure cloud
+          platform. Their AI models improved our drug development timeline by 25%. Outstanding work!</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">PH</div>
+          <div class="author-info">
+            <h4>Leading Pharma Company</h4>
+            <p>Chief Data Officer</p>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <p class="testimonial-text">The predictive maintenance solution reduced our downtime by 30% and increased
+          operational efficiency dramatically. Piyava's expertise in IoT analytics is unmatched.</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">MF</div>
+          <div class="author-info">
+            <h4>Global Manufacturing Firm</h4>
+            <p>VP of Operations</p>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <p class="testimonial-text">Their cloud migration approach ensured complete compliance while enhancing our
+          real-time reporting capabilities. Decision-making has never been faster or more accurate.</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">FI</div>
+          <div class="author-info">
+            <h4>Financial Institution</h4>
+            <p>Head of Technology</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section class="contact" id="contact">
+    <div class="contact-content">
+      <h2>Ready to Transform?</h2>
+      <p>Let's discuss how Piyava Technologies can solve your most complex data and AI challenges. Start your digital
+        transformation journey today.</p>
+      <div class="contact-buttons">
+        <button class="btn-primary"
+          onclick="alert('📧 Email: info@piyavatech.com\n📞 Contact us for a free consultation!')">Schedule
+          Consultation</button>
+        <button class="btn-secondary"
+          onclick="alert('💼 Sales: sales@piyavatech.com\nWe\'ll respond within 24 hours!')">Contact Sales</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-content">
+      <div class="footer-section">
+        <h3>Services</h3>
+        <ul>
+          <li><a href="#">Data Migration</a></li>
+          <li><a href="#">Data Engineering</a></li>
+          <li><a href="#">AI & Machine Learning</a></li>
+          <li><a href="#">Analytics & Visualization</a></li>
+          <li><a href="#">Training & Enablement</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h3>Industries</h3>
+        <ul>
+          <li><a href="#">Healthcare & Pharma</a></li>
+          <li><a href="#">Manufacturing</a></li>
+          <li><a href="#">Financial Services</a></li>
+          <li><a href="#">Retail & FMCG</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h3>Company</h3>
+        <ul>
+          <li><a href="#">About Us</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="#">Case Studies</a></li>
+          <li><a href="#">Blog</a></li>
+          <li><a href="#">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h3>Connect</h3>
+        <ul>
+          <li><a href="#">LinkedIn</a></li>
+          <li><a href="#">Twitter</a></li>
+          <li><a href="#">YouTube</a></li>
+          <li><a href="#">Medium</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="copyright">
+      <p>&copy; 2024 Piyava Technologies Pvt Ltd. All rights reserved. | Transforming Business Through Data & AI</p>
+    </div>
+  </footer>
+
+  <script>
+    // Create floating particles
+    function createParticles() {
+      const particlesContainer = document.getElementById('particles');
+      for (let i = 0; i < 50; i++) {
+        const particle = document.createElement('div');
+        particle.className = 'particle';
+        particle.style.left = Math.random() * 100 + '%';
+        particle.style.width = Math.random() * 5 + 2 + 'px';
+        particle.style.height = particle.style.width;
+        particle.style.animationDuration = (Math.random() * 10 + 10) + 's';
+        particle.style.animationDelay = Math.random() * 5 + 's';
+        particlesContainer.appendChild(particle);
+      }
+    }
+
+    // Navbar scroll effect
+    window.addEventListener('scroll', function () {
+      const navbar = document.getElementById('navbar');
+      if (window.scrollY > 50) {
+        navbar.classList.add('scrolled');
+      } else {
+        navbar.classList.remove('scrolled');
+      }
+    });
+
+    // Initialize
+    createParticles();
+
+    // Smooth reveal on scroll
+    const observerOptions = {
+      threshold: 0.1,
+      rootMargin: '0px 0px -50px 0px'
+    };
+
+    const observer = new IntersectionObserver(function (entries) {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.style.animation = 'slideInLeft 0.8s ease-out';
+          entry.target.style.opacity = '1';
+        }
+      });
+    }, observerOptions);
+
+    // Observe all cards
+    document.querySelectorAll('.service-card, .industry-card, .feature-item, .testimonial-card').forEach(card => {
+      card.style.opacity = '0';
+      observer.observe(card);
+    });
+  </script>
+</body>
+
+</html>
